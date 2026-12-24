@@ -1,0 +1,211 @@
+/* ============================================
+   CONFIGURAÇÃO DE IMAGENS
+   Cole as URLs das suas imagens PNG abaixo
+   ============================================ */
+
+/* URL do fundo do body (imagem de fundo da página inteira) */
+:root {
+    --background-image-url: url('assets/body.png');  /* Cole a URL da imagem de fundo aqui entre as aspas */
+    
+    /* URL da arte da barra superior (PNG transparente) */
+    --top-bar-art-url: url('assets/side_bar.png');  /* Cole a URL da arte da barra superior aqui entre as aspas */
+}
+
+/* ============================================
+   ESTILOS GERAIS
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    
+    /* Fundo com imagem configurável ou fallback rosa-escuro/vinho */
+    background-color: #2d1f3d;
+    background-image: 
+        linear-gradient(135deg, #4a1c40 0%, #1a0f1a 50%, #2d1f3d 100%);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* Aplica a imagem de fundo se a URL estiver configurada */
+body.has-background-image {
+    background-image: var(--background-image-url);
+}
+
+/* ============================================
+   BARRA SUPERIOR
+   ============================================ */
+
+.top-bar {
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: linear-gradient(180deg, rgba(74, 28, 64, 0.9) 0%, rgba(26, 15, 26, 0.8) 100%);
+    padding: 20px;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(255, 105, 180, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+/* Container da arte da barra superior */
+.top-bar-art {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: var(--top-bar-art-url);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none; /* Permite clicar através da arte */
+    z-index: 1;
+}
+
+/* Título "Rose Mod Manager" - texto editável separado da arte */
+.top-bar-title {
+    position: relative;
+    z-index: 2;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 105, 180, 0.5);
+    letter-spacing: 2px;
+    color: #ffb6c1;
+    text-align: center;
+    pointer-events: auto; /* Permite edição do texto */
+}
+
+/* ============================================
+   CONTEÚDO PRINCIPAL
+   ============================================ */
+
+.main-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   PARTÍCULAS ROSAS
+   ============================================ */
+
+.particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Não bloqueia interações */
+    z-index: 1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    background: radial-gradient(circle, rgba(255, 105, 180, 0.8) 0%, rgba(255, 105, 180, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* ============================================
+   ÍCONE E PRINT DO PROGRAMA
+   ============================================ */
+
+.program-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+
+.screenshot-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 40px;
+}
+
+.program-screenshot {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.overlay-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* ============================================
+   BOTÃO DE DOWNLOAD
+   ============================================ */
+
+.download-button {
+    display: inline-block;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, #ff69b4 0%, #c71585 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+    position: relative;
+    z-index: 10;
+}
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+
+@media (max-width: 768px) {
+    .top-bar-title {
+        font-size: 1.8rem;
+    }
+    
+    .top-bar {
+        min-height: 100px;
+    }
+}
