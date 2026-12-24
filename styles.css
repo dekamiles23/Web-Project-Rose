@@ -5,10 +5,10 @@
 
 /* URL do fundo do body (imagem de fundo da página inteira) */
 :root {
-    --background-image-url: url('assets/body.png');  /* Cole a URL da imagem de fundo aqui entre as aspas */
+    --background-image-url: url('body.png');  /* Cole a URL da imagem de fundo aqui entre as aspas */
     
     /* URL da arte da barra superior (PNG transparente) */
-    --top-bar-art-url: url('assets/side_bar.png');  /* Cole a URL da arte da barra superior aqui entre as aspas */
+    --top-bar-art-url: url('side_bar.png');  /* Cole a URL da arte da barra superior aqui entre as aspas */
 }
 
 /* ============================================
