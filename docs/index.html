@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Mod Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Container de partículas rosas -->
+    <div class="particles-container" id="particles"></div>
+    
+    <!-- Barra superior com arte e título -->
+    <header class="top-bar">
+        <!-- Arte da barra superior (PNG transparente configurável no CSS) -->
+        <div class="top-bar-art"></div>
+        
+        <!-- Título editável separado da arte -->
+        <h1 class="top-bar-title">Rose Mod Manager</h1>
+    </header>
+    
+    <!-- Conteúdo principal -->
+    <main class="main-content">
+        <div style="text-align: center; margin-top: 50px;">
+            <img src="assets/icon.png" alt="Icon" class="program-icon">
+            <p style="font-size: 1.3rem; margin-bottom: 30px; color: #ffb6c1; text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);">
+                Baixe o melhor programa para instalar mods para iniciantes!
+            </p>
+            <div class="screenshot-container">
+                <img src="assets/print.png" alt="Program Screenshot" class="program-screenshot">
+                <a href="https://github.com/dekamiles23/Rose-Project/releases/download/V1.0/Rose-Mod-Manager-Setup-0.1.7.exe" class="download-button overlay-button" download>Download</a>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        // Sistema de partículas rosas
+        function createParticle() {
+            const container = document.getElementById('particles');
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Tamanho aleatório da partícula
+            const size = Math.random() * 15 + 5;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Posição horizontal aleatória
+            particle.style.left = Math.random() * 100 + '%';
+            
+            // Duração da animação aleatória
+            const duration = Math.random() * 10 + 10;
+            particle.style.animationDuration = duration + 's';
+            
+            // Cor variável (tons de rosa)
+            const pinkShades = [
+                'rgba(255, 105, 180, 0.8)',
+                'rgba(255, 182, 193, 0.8)',
+                'rgba(219, 112, 147, 0.8)',
+                'rgba(255, 20, 147, 0.6)'
+            ];
+            const color = pinkShades[Math.floor(Math.random() * pinkShades.length)];
+            particle.style.background = `radial-gradient(circle, ${color} 0%, ${color.replace('0.8', '0')} 70%)`;
+            
+            container.appendChild(particle);
+            
+            // Remove a partícula após a animação
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+        
+        // Cria partículas periodicamente
+        setInterval(createParticle, 300);
+        
+        // Verifica se há imagem de fundo configurada e adiciona classe
+        document.addEventListener('DOMContentLoaded', function() {
+            const bgUrl = getComputedStyle(document.documentElement).getPropertyValue('--background-image-url').trim();
+            if (bgUrl && bgUrl !== '""' && bgUrl !== 'none' && bgUrl !== '') {
+                document.body.classList.add('has-background-image');
+            }
+        });
+    </script>
+</body>
+</html>
